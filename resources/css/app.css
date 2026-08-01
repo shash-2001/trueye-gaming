@@ -1,0 +1,604 @@
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-display: "Rajdhani", "Arial Narrow", sans-serif;
+    --font-sans: "Barlow", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+
+    /* Ground */
+    --color-gaming-dark: #0a0a0f;
+    --color-gaming-darker: #07070b;
+    --color-panel: #101018;
+
+    /* Brand — PlayStation blue */
+    --color-accent: #00aeef;
+    --color-accent-deep: #0084cc;
+    --color-accent-dark: #006fce;
+}
+
+/* All custom CSS lives inside layers: un-layered rules would override
+   every Tailwind utility (native cascade layers) and break spacing. */
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+    }
+
+    body {
+        background-color: var(--color-gaming-dark);
+        color: #eef1f8;
+        font-family: var(--font-sans);
+        overflow-x: hidden;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--color-gaming-dark); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0, 174, 239, 0.4); }
+    ::selection { background: rgba(0, 174, 239, 0.4); color: #fff; }
+}
+
+@layer components {
+    .font-display {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+    }
+
+    .gradient-text {
+        background: linear-gradient(100deg, #00aeef 0%, #66d9ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* No border here on purpose: .glass is used on the full-width fixed
+       navbar, and a border-on-all-sides shorthand draws a full-width
+       horizontal line above AND below it. Callers add their own border
+       utility (e.g. border-t, or a full border on small pill buttons)
+       when they actually want an edge. */
+    .glass {
+        background: rgba(16, 16, 24, 0.72);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    .glass-panel {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 20px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-panel:hover {
+        border-color: rgba(0, 174, 239, 0.25);
+        box-shadow: 0 0 32px rgba(0, 174, 239, 0.08);
+    }
+
+    .gaming-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 16px;
+        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .gaming-card:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(0, 174, 239, 0.35);
+        transform: translateY(-4px);
+        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5), 0 0 24px rgba(0, 174, 239, 0.1);
+    }
+
+    .bg-ambient {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .bg-ambient::before, .bg-ambient::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.16;
+        animation: pulse-slow 9s ease-in-out infinite alternate;
+    }
+
+    .bg-ambient::before {
+        background: var(--color-accent-dark);
+        width: 620px; height: 620px;
+        top: -200px; left: -180px;
+    }
+
+    .bg-ambient::after {
+        background: var(--color-accent);
+        width: 540px; height: 540px;
+        bottom: -160px; right: -160px;
+        animation-delay: -4.5s;
+        opacity: 0.11;
+    }
+
+    .broadcast-grid {
+        background-image:
+            linear-gradient(rgba(0, 174, 239, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 174, 239, 0.05) 1px, transparent 1px);
+        background-size: 44px 44px;
+        -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, black 35%, transparent 85%);
+        mask-image: radial-gradient(ellipse 75% 60% at 50% 35%, black 35%, transparent 85%);
+    }
+
+    .btn-primary {
+        background: linear-gradient(95deg, var(--color-accent-dark) 0%, var(--color-accent) 100%);
+        color: #ffffff;
+        font-weight: 700;
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 15px;
+        border-radius: 12px;
+        padding: 13px 30px;
+        transition: all 0.25s ease;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 4px 20px rgba(0, 174, 239, 0.3);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 32px rgba(0, 174, 239, 0.5);
+        filter: brightness(1.12);
+    }
+
+    /* Light sweep across primary buttons on hover */
+    .btn-primary { position: relative; overflow: hidden; }
+    .btn-primary::after {
+        content: '';
+        position: absolute;
+        top: 0; left: -70%;
+        width: 45%; height: 100%;
+        background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+        transform: skewX(-20deg);
+        transition: left 0.55s ease;
+        pointer-events: none;
+    }
+    .btn-primary:hover::after { left: 130%; }
+
+    .btn-outline {
+        background: rgba(255, 255, 255, 0.03);
+        color: #eef1f8;
+        font-weight: 600;
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 15px;
+        border-radius: 12px;
+        padding: 12px 29px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        transition: all 0.25s ease;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-outline:hover {
+        background: rgba(0, 174, 239, 0.07);
+        border-color: rgba(0, 174, 239, 0.5);
+        box-shadow: 0 0 20px rgba(0, 174, 239, 0.15);
+    }
+
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .status-available { background: rgba(34, 197, 94, 0.1); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.25); }
+    .status-booked { background: rgba(255, 46, 92, 0.1); color: #ff5c7a; border: 1px solid rgba(255, 46, 92, 0.28); }
+    .status-reserved { background: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.25); }
+    .status-maintenance { background: rgba(148, 148, 156, 0.1); color: #a1a1aa; border: 1px solid rgba(148, 148, 156, 0.22); }
+
+    .slot-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-radius: 12px; }
+    .slot-available { background: rgba(34, 197, 94, 0.12); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+    .slot-booked { background: rgba(255, 46, 92, 0.12); color: #ff5c7a; border: 1px solid rgba(255, 46, 92, 0.3); }
+    .slot-reserved { background: rgba(251, 191, 36, 0.12); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
+    .slot-maintenance { background: rgba(148, 148, 156, 0.12); color: #a1a1aa; border: 1px solid rgba(148, 148, 156, 0.25); }
+    /* A slot whose time has already passed today — distinct from "available" so it can't be mistaken for bookable */
+    .slot-past { background: rgba(148, 148, 156, 0.04); color: rgba(255, 255, 255, 0.22); border: 1px solid rgba(148, 148, 156, 0.1); }
+
+    /* "We're closed right now" banner on the booking page */
+    .closed-banner {
+        background: rgba(251, 191, 36, 0.06);
+        border: 1px solid rgba(251, 191, 36, 0.2);
+        color: #fcd34d;
+    }
+
+    /* Booking matrix: icon + label status cells in a stations × time grid */
+    .slot-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 8px;
+        border-radius: 10px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .slot-cell svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .slot-cell.slot-available:hover {
+        transform: translateY(-2px) scale(1.03);
+        box-shadow: 0 6px 16px rgba(34, 197, 94, 0.18);
+        background: rgba(34, 197, 94, 0.2);
+    }
+
+    .booking-matrix { border-spacing: 6px; margin: -6px; width: calc(100% + 12px); }
+    .booking-matrix th, .booking-matrix td { padding: 0; }
+    .booking-matrix thead th {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 14px;
+        color: #fff;
+        padding-bottom: 6px;
+    }
+    .booking-matrix .time-label {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.5);
+        white-space: nowrap;
+        text-align: right;
+        padding-right: 14px;
+        transition: color 0.2s ease;
+    }
+
+    /* Row matching the current time, only shown for today while open */
+    .now-row .time-label { color: var(--color-accent); }
+    .now-row td { position: relative; }
+    .now-row td:not(:first-child)::after {
+        content: '';
+        position: absolute;
+        inset: -3px;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 174, 239, 0.35);
+        box-shadow: 0 0 14px rgba(0, 174, 239, 0.15);
+        pointer-events: none;
+    }
+
+    /* Station availability chip in the matrix header */
+    .station-availability {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        padding: 2px 8px;
+        border-radius: 999px;
+        margin-top: 4px;
+        background: rgba(34, 197, 94, 0.1);
+        color: #4ade80;
+        border: 1px solid rgba(34, 197, 94, 0.22);
+    }
+    .station-availability.is-full {
+        background: rgba(148, 148, 156, 0.1);
+        color: rgba(255, 255, 255, 0.4);
+        border-color: rgba(148, 148, 156, 0.2);
+    }
+
+    /* Date tab pills */
+    .date-tab {
+        padding: 9px 20px;
+        border-radius: 999px;
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.55);
+        transition: all 0.25s ease;
+    }
+    .date-tab:hover { color: #fff; border-color: rgba(0, 174, 239, 0.4); }
+    .date-tab.active {
+        background: linear-gradient(95deg, var(--color-accent-dark), var(--color-accent));
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 4px 16px rgba(0, 174, 239, 0.35);
+    }
+
+    /* Genre filter pills */
+    .filter-pill {
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.55);
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+    .filter-pill:hover { color: #fff; border-color: rgba(0, 174, 239, 0.4); }
+    .filter-pill.active {
+        background: rgba(0, 174, 239, 0.12);
+        color: var(--color-accent);
+        border-color: rgba(0, 174, 239, 0.45);
+    }
+
+    /* Generic admin modal */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+    .modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+    }
+    .modal-card {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 34rem;
+        max-height: 90vh;
+        overflow-y: auto;
+        background: var(--color-gaming-darker);
+        border: 1px solid rgba(0, 174, 239, 0.25);
+        border-radius: 16px;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 174, 239, 0.08);
+        animation: modal-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gaming-input {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        color: #eef1f8;
+        padding: 14px 18px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        width: 100%;
+        outline: none;
+    }
+
+    .gaming-input:focus {
+        border-color: var(--color-accent);
+        background: rgba(255, 255, 255, 0.05);
+        box-shadow: 0 0 0 4px rgba(0, 174, 239, 0.12);
+    }
+
+    .gaming-input::placeholder { color: rgba(255, 255, 255, 0.3); }
+
+    .container-gaming {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    .section-heading {
+        font-family: var(--font-display);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: clamp(2.1rem, 5vw, 3.6rem);
+        line-height: 1.05;
+        letter-spacing: 0.01em;
+    }
+
+    .section-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(0, 174, 239, 0.08);
+        border: 1px solid rgba(0, 174, 239, 0.3);
+        border-radius: 999px;
+        padding: 7px 16px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #7dd8f8;
+    }
+
+    .live-dot {
+        display: inline-block;
+        width: 7px; height: 7px;
+        border-radius: 50%;
+        background: #22c55e;
+        animation: live-pulse 1.6s ease-out infinite;
+    }
+
+    /* Scroll-reveal: .reveal elements fade in when .revealed is added by JS */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+    /* Animated shine sweeping through gradient text (hero highlight word) */
+    .gradient-text-animated {
+        background: linear-gradient(90deg, #00aeef 0%, #8fe6ff 25%, #00aeef 50%, #8fe6ff 75%, #00aeef 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: text-shine 5s linear infinite;
+    }
+
+    /* Auto-scrolling game-title ticker strip */
+    .ticker-wrap {
+        overflow: hidden;
+        border-top: 1px solid rgba(0, 174, 239, 0.15);
+        border-bottom: 1px solid rgba(0, 174, 239, 0.15);
+        background: rgba(0, 174, 239, 0.03);
+    }
+    .ticker {
+        display: flex;
+        width: max-content;
+        animation: ticker-scroll 36s linear infinite;
+    }
+    .ticker-wrap:hover .ticker { animation-play-state: paused; }
+    .ticker-group {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        padding: 15px 1.5rem;
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.45);
+        white-space: nowrap;
+    }
+    .ticker-group .dot { color: rgba(0, 174, 239, 0.6); }
+
+    /* Soft pulsing glow ring for the hero CTA */
+    .glow-pulse { animation: glow-pulse 2.6s ease-in-out infinite; }
+
+    /* Hero particle canvas sits behind content, above the ambient glow */
+    #hero-particles {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    /* 3D tilt wrapper — JS sets --rx/--ry, this applies the transform */
+    .tilt-card {
+        transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+        transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+        will-change: transform;
+    }
+    .tilt-card .tilt-glare {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        border-radius: inherit;
+        background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.14), transparent 55%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+    .tilt-card:hover .tilt-glare { opacity: 1; }
+
+    /* Animated gradient border for the highlighted pricing plan.
+       Two background layers clipped to padding-box / border-box — this is
+       the only reliable technique when the card's own fill is translucent
+       (a ::before "ring" trick shows through instead of masking). */
+    .gradient-border {
+        border: 1px solid transparent;
+        /* Padding-box layer must be near-opaque or the bright rim layer
+           bleeds through the center instead of staying at the edge. */
+        background-image:
+            linear-gradient(180deg, rgba(9, 13, 22, 0.94) 0%, rgba(9, 13, 22, 0.9) 100%),
+            linear-gradient(120deg, var(--color-accent), #8fe6ff, var(--color-accent-dark), var(--color-accent));
+        background-origin: padding-box, border-box;
+        background-clip: padding-box, border-box;
+        background-size: 100% 100%, 300% 300%;
+        animation: border-flow 6s linear infinite;
+    }
+
+    /* Glowing section divider */
+    .glow-divider {
+        height: 1px;
+        margin: 0 auto;
+        max-width: 220px;
+        background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+        box-shadow: 0 0 12px rgba(0, 174, 239, 0.5);
+    }
+
+    /* Count-up numerals: hidden state before JS kicks in */
+    [data-count-to] { font-variant-numeric: tabular-nums; }
+
+    /* Admin */
+    .admin-sidebar { background: var(--color-gaming-darker); border-right: 1px solid rgba(255, 255, 255, 0.06); }
+    .admin-nav-item {
+        display: flex; align-items: center; gap: 0.7rem;
+        padding: 0.65rem 0.8rem; border-radius: 8px;
+        font-size: 13.5px; font-weight: 500;
+        color: rgba(255, 255, 255, 0.55);
+        transition: all 0.2s ease;
+    }
+    .admin-nav-item:hover { background: rgba(255, 255, 255, 0.045); color: #fff; }
+    .admin-nav-item.active { background: rgba(0, 174, 239, 0.12); color: var(--color-accent); }
+    .admin-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .admin-table td { padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+}
+
+@keyframes pulse-slow {
+    0% { transform: scale(1); opacity: 0.1; }
+    100% { transform: scale(1.12); opacity: 0.2; }
+}
+
+@keyframes live-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+    70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+@keyframes text-shine {
+    to { background-position: 200% center; }
+}
+
+@keyframes ticker-scroll {
+    to { transform: translateX(-50%); }
+}
+
+@keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(0, 174, 239, 0.3); }
+    50% { box-shadow: 0 4px 38px rgba(0, 174, 239, 0.6); }
+}
+
+@keyframes modal-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes border-flow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TrueYe Gaming — Premium PS5 Gaming Lounge Website
 
-## Getting Started
+Full-stack gaming lounge website built with **Laravel 12 + PHP 8.2 + Blade + Tailwind CSS v4**.
 
-First, run the development server:
+## Features
+
+- **Live slot board** — public booking page auto-refreshes every 10 seconds
+- **Admin panel** — manage slots, consoles, games, pricing, enquiries, FAQs, reviews, and site settings
+- **Enquiry form** — customers send booking enquiries; they appear instantly in the admin panel
+- **Booking overlap protection** — the slot manager rejects double-bookings
+- **SQLite by default** — zero database setup; switch to MySQL by editing `.env`
+
+## Running locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+composer install
+npm install
+npm run build
+php artisan migrate --seed
+php artisan serve
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Public site: http://localhost:8000
+- Admin panel: http://localhost:8000/admin
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Admin login
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Seeded credentials (change the password after first login):
 
-## Learn More
+- Email: `admin@trueyegaming.com`
+- Password: `trueye@123`
 
-To learn more about Next.js, take a look at the following resources:
+To change the password:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+php artisan tinker --execute="App\Models\User::where('email','admin@trueyegaming.com')->update(['password' => bcrypt('YOUR-NEW-PASSWORD')]);"
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pricing logic
 
-## Deploy on Vercel
+| Players | Rate |
+|---------|------|
+| 1 player | ₹150/hour/person |
+| 2 players | ₹300/hour (₹150 each) |
+| 3 players | ₹400/hour flat |
+| 4 players | ₹500/hour flat |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Editable from **Admin → Pricing** with no code changes. Business info, hours, and
+hero text are editable from **Admin → Settings**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Development
+
+```bash
+npm run dev        # Vite dev server (hot CSS reload) — run alongside artisan serve
+php artisan serve  # PHP dev server on port 8000
+```
+
+## Switching to MySQL
+
+Edit `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=trueye
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Then run `php artisan migrate --seed` again.
